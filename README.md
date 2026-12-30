@@ -8,8 +8,8 @@
 
 ## 跟进社区和选择贡献方向
 
-- [模型进展](https://wupingl.github.io/vllm-gr-guide/#models) 按 [Qwen3.5](https://wupingl.github.io/vllm-gr-guide/#models/qwen35)、[OneTrans](https://wupingl.github.io/vllm-gr-guide/#models/onetrans)、[LLM-like](https://wupingl.github.io/vllm-gr-guide/#models/llm-like) 和 [HSTU](https://wupingl.github.io/vllm-gr-guide/#models/hstu) 跟踪关键议题、PR、目标分支和更新时间。LLM-like 是本站对语言模型式推荐相关工作的归类。点星标可加入[我的关注](https://wupingl.github.io/vllm-gr-guide/#models/following)，仅保存在本浏览器中。
-- 模型页会从公开 API 核对自快照以来的变化。「最近更新」同时显示按标题关键词匹配的新线索。可以按更新时间排序或手动刷新。星标条目有变化时，在「我的关注」筛选「有更新」，读完可标为已读。合入专题分支、合入主线和正式发布分别核实。
+- [社区进展](https://wupingl.github.io/vllm-gr-guide/#progress) 根据上游路线图、贡献清单和主线变更整理研发专题。可以从[过滤已看物品](https://wupingl.github.io/vllm-gr-guide/#progress/exclude)、[候选打分](https://wupingl.github.io/vllm-gr-guide/#progress/ranking)或[用户历史复用](https://wupingl.github.io/vllm-gr-guide/#progress/cache)出发，了解原理、实现进度和下一步验证方法，也可按方向、模型、平台或编号查找。
+- 专题划分与解读由本站整理。议题与 PR 的状态通过 GitHub 公开 API 核对，合入专题分支、合入主线和正式发布分别核实。点击星标加入[我的关注](https://wupingl.github.io/vllm-gr-guide/#progress/following)，筛选「有更新」并标为已读。关注记录仅保存在本浏览器。
 - [项目路线图](https://wupingl.github.io/vllm-gr-guide/#roadmap) 按方向和接纳状态筛选[上游路线图 #578](https://github.com/vllm-project/vllm-gr/issues/578)。勾选表示提案获接纳。代码是否合入、功能在哪一版发布需要分别核实。
 - [发布历程](https://wupingl.github.io/vllm-gr-guide/#timeline) 区分正式版、候选版和选取的主线变更。[社区动态](https://wupingl.github.io/vllm-gr-guide/#news) 列出近期提交、开放议题和 PR。
 - [贡献指南](https://wupingl.github.io/vllm-gr-guide/#contribute) 可按设备和技术方向筛选任务。点「核对进展」查看对应议题和关联 PR 的状态，参与前请阅读原讨论和[上游贡献清单](https://github.com/vllm-project/vllm-gr/issues/1133)。
