@@ -1,6 +1,6 @@
 # 读懂 vLLM-GR
 
-[项目总览](https://wupingl.github.io/vllm-gr-guide/) · [学习手册](https://wupingl.github.io/vllm-gr-guide/#1) · [知识地图](https://wupingl.github.io/vllm-gr-guide/#map) · [算法图解](https://wupingl.github.io/vllm-gr-guide/#flow/beam/1) · [代码地图](https://wupingl.github.io/vllm-gr-guide/#code/beam/2) · [交互实验室](https://wupingl.github.io/vllm-gr-guide/#lab)
+[项目总览](https://wupingl.github.io/vllm-gr-guide/) · [学习手册](https://wupingl.github.io/vllm-gr-guide/#1) · [知识地图](https://wupingl.github.io/vllm-gr-guide/#map) · [算法图解](https://wupingl.github.io/vllm-gr-guide/#flow/beam/1) · [代码图谱](https://wupingl.github.io/vllm-gr-guide/#graph) · [代码地图](https://wupingl.github.io/vllm-gr-guide/#code/beam/2) · [交互实验室](https://wupingl.github.io/vllm-gr-guide/#lab)
 
 第一次访问时，在首页点击「跟随请求」即可从用户历史出发，依次查看请求入口、引擎调度、模型前向、选束、缓存和结果交付。每一步都有对应的源码和课程链接。
 
@@ -15,6 +15,18 @@
 - [贡献指南](https://wupingl.github.io/vllm-gr-guide/#contribute) 可按设备和技术方向筛选任务。点「核对进展」查看对应议题和关联 PR 的状态，参与前请阅读原讨论和[上游贡献清单](https://github.com/vllm-project/vllm-gr/issues/1133)。
 
 在线版进入总览或社区页面时会向 GitHub 公开 API 请求版本、路线图勾选状态和近期活动。同一页面会话内，自动请求间隔至少 15 分钟，也可手动刷新。贡献任务的进展按需查询，缓存 5 分钟。断网或 API 限流时，总览和社区列表会保留最近可用的数据及 UTC 时间。阶段解读、关键节点说明和贡献建议由人工整理，核对日期见页面。
+
+## 用代码图谱寻找关联
+
+[代码图谱](https://wupingl.github.io/vllm-gr-guide/#graph) 使用 [Graphify](https://github.com/Graphify-Labs/graphify) 0.9.140 在教学版本 `708a4f2` 本地提取静态关系。直接搜索函数、类、文件或中文知识点，点击邻居继续追踪。点击连线上的关系名可打开对应源码行。
+
+- [从选束到 KV 重排](https://wupingl.github.io/vllm-gr-guide/#graph/f1816/f1430) 追踪候选推进、父行选择和缓存继承。
+- [从候选到目录行号](https://wupingl.github.io/vllm-gr-guide/#graph/f143/f225) 查看 CPU 后端如何找到合法候选。
+- [从 CUDA 后端到约束 Top-K](https://wupingl.github.io/vllm-gr-guide/#graph/f159/f594) 核对调用点和设备实现。
+
+「查找路径」可查两个节点的最短关联。选择「顺向调用」时只沿调用方向查找。实线表示静态提取，虚线表示推断，可关闭「含推断」。静态关联不能证明实际执行顺序。中文说明和课程关联由本站整理。
+
+图谱包含 274 个文件、298 个类、2,056 个函数或方法、3 个类型别名和 8,616 处包内关系。省略了外部符号、没有包内源码锚点的关系以及自环，重复出现的调用按行保留。图谱数据内嵌于网页，可离线查询。原「代码地图」保留独立的 Archify 索引，二者对重载等同名定义的统计有所不同。
 
 ## 从算法追到源码
 
