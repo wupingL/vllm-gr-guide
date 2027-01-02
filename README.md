@@ -1,6 +1,6 @@
 # 读懂 vLLM-GR
 
-[项目总览](https://wupingl.github.io/vllm-gr-guide/) · [学习手册](https://wupingl.github.io/vllm-gr-guide/#1) · [知识地图](https://wupingl.github.io/vllm-gr-guide/#map) · [算法图解](https://wupingl.github.io/vllm-gr-guide/#flow/beam/1) · [代码图谱](https://wupingl.github.io/vllm-gr-guide/#graph) · [代码地图](https://wupingl.github.io/vllm-gr-guide/#code/beam/2) · [交互实验室](https://wupingl.github.io/vllm-gr-guide/#lab)
+[项目总览](https://wupingl.github.io/vllm-gr-guide/) · [学习手册](https://wupingl.github.io/vllm-gr-guide/#1) · [知识地图](https://wupingl.github.io/vllm-gr-guide/#map) · [算法图解](https://wupingl.github.io/vllm-gr-guide/#flow/beam/1) · [全项目代码图谱](https://wupingl.github.io/vllm-gr-guide/graph.html) · [局部关系](https://wupingl.github.io/vllm-gr-guide/#graph) · [代码地图](https://wupingl.github.io/vllm-gr-guide/#code/beam/2) · [交互实验室](https://wupingl.github.io/vllm-gr-guide/#lab)
 
 第一次访问时，在首页点击「跟随请求」即可从用户历史出发，依次查看请求入口、引擎调度、模型前向、选束、缓存和结果交付。每一步都有对应的源码和课程链接。
 
@@ -18,7 +18,11 @@
 
 ## 用代码图谱寻找关联
 
-[代码图谱](https://wupingl.github.io/vllm-gr-guide/#graph) 使用 [Graphify](https://github.com/Graphify-Labs/graphify) 0.9.140 在教学版本 `708a4f2` 本地提取静态关系。直接搜索函数、类、文件或中文知识点，点击邻居继续追踪。点击连线上的关系名可打开对应源码行。
+[全项目总图](https://wupingl.github.io/vllm-gr-guide/graph.html) 展示教学版本中 788 个 Python 文件和 22 个 Shell 脚本的静态关系。覆盖核心包、测试、基准、示例和工具，共 9,369 个节点、33,221 处关联。颜色代表 Graphify 自动检测的 356 个分组，名称根据代表性代码整理。文档、配置、外部依赖和自环未计入。
+
+滚轮或双指缩放，拖动画布平移。点击右侧组名聚焦，勾选框控制各组显隐。可切换到「仅核心包」，也可以从 [DynamicBeamState.select](https://wupingl.github.io/vllm-gr-guide/graph.html#f1434) 开始，查看相邻代码和测试。核心包节点可直接进入局部关系页。
+
+[局部关系](https://wupingl.github.io/vllm-gr-guide/#graph) 使用 [Graphify](https://github.com/Graphify-Labs/graphify) 0.9.140 在教学版本 `708a4f2` 本地提取静态关系。直接搜索函数、类、文件或中文知识点，点击邻居继续追踪。点击连线上的关系名可打开对应源码行。
 
 - [从选束到 KV 重排](https://wupingl.github.io/vllm-gr-guide/#graph/f1816/f1430) 追踪候选推进、父行选择和缓存继承。
 - [从候选到目录行号](https://wupingl.github.io/vllm-gr-guide/#graph/f143/f225) 查看 CPU 后端如何找到合法候选。
@@ -26,7 +30,7 @@
 
 「查找路径」可查两个节点的最短关联。选择「顺向调用」时只沿调用方向查找。实线表示静态提取，虚线表示推断，可关闭「含推断」。静态关联不能证明实际执行顺序。中文说明和课程关联由本站整理。
 
-图谱包含 274 个文件、298 个类、2,056 个函数或方法、3 个类型别名和 8,616 处包内关系。省略了外部符号、没有包内源码锚点的关系以及自环，重复出现的调用按行保留。图谱数据内嵌于网页，可离线查询。原「代码地图」保留独立的 Archify 索引，二者对重载等同名定义的统计有所不同。
+局部图谱包含 274 个文件、298 个类、2,056 个函数或方法、3 个类型别名和 8,616 处包内关系。省略了外部符号、没有包内源码锚点的关系以及自环，重复出现的调用按行保留。图谱数据内嵌于网页，可离线查询。原「代码地图」保留独立的 Archify 索引，二者对重载等同名定义的统计有所不同。
 
 ## 从算法追到源码
 
@@ -38,4 +42,4 @@
 
 ## 更新网站
 
-在浏览器中预览新版 `index.html`，确认章节、图解和实验显示正常后，将它提交到本仓库 `main` 分支的根目录。GitHub Pages 从该目录发布，保留 `.nojekyll`。在 [Actions](https://github.com/wupingL/vllm-gr-guide/actions) 中查看部署进度。
+在浏览器中预览 `index.html` 和 `graph.html`。确认章节、图解、实验与图谱双向跳转正常后，将更新的页面提交到本仓库 `main` 分支的根目录。GitHub Pages 从该目录发布，保留 `.nojekyll`。在 [Actions](https://github.com/wupingL/vllm-gr-guide/actions) 中查看部署进度。

@@ -467,6 +467,12 @@ header{padding:0 14px;gap:0 10px}#logo span{display:inline;font-size:15px}.tools
 .at-top,.at-toolbar,#at-legend,.at-findbar{justify-content:space-between}
 .at-top{gap:22px}
 .at-top h1{margin:0 0 4px}
+.at-switcher{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.at-switcher a,.at-switcher b{font-size:14px;color:#087861;white-space:nowrap;padding:5px 8px;line-height:1.6;gap:4px}
+.at-switcher a:hover{text-decoration:underline;text-underline-offset:4px}
+.at-switcher b{font-weight:600;border-radius:6px;background:#e6f5ee}
+.at-switcher .i,.fig-source .i{width:16px;height:16px}
+@media(max-width:680px){.at-switcher{gap:5px}.at-switcher a,.at-switcher b{font-size:13px;padding:4px 6px}}
 .portal .at-top p,.portal .at-evidence p{color:#47635f;margin:0}
 .at-layout,.at-layout *,.at-top,.at-top *,.at-evidence *{min-width:0}
 .at-layout [hidden],.at-top [hidden],.at-evidence [hidden]{display:none}
@@ -1086,7 +1092,7 @@ function route(){
  const i=Number(b.dataset.mode),current=i===mode||(i===6&&mode===7)||(i===3&&mode===8)
  b.classList.toggle('on',current);if(!i&&idx>=0)b.href='#'+(idx+1)
  if(i===2)b.href=view.active?storyUrl('flow'):'#flow/beam/1'
- if(i===3)b.href=view.active?(h==='code'&&/^([mf])\d+$/.test(pick)?atlasUrl(pick,t,k):atlasUrl('f'+view.s.symbol,t,k)):'#graph'
+ if(i===3)b.href='graph.html'
  if(i===4)b.href=view.active?storyUrl('try'):'#lab'
  if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
  })
@@ -1380,7 +1386,7 @@ function buildNav(){
  })
 }
 function portalHits(){
- return [['#graph','代码图谱','Graphify · 代码地图 · 函数调用、类、文件与关系路径'],...modelHits(),['#overview','项目总览','架构全图 · 请求入口、EngineCore、Worker 与设备后端'],['#roadmap','项目路线图','Roadmap · 2027 Q1 · RFC #578'],['#timeline','版本与发布历程','v0.30.0 · v0.34.0 · v0.36.0 · 里程碑'],['#news','社区动态','最新提交、Issue、PR、GitHub'],['#contribute','贡献指南','查找方向、入门任务和参与方式'],...workTracks.map(x=>['#contribute/'+x.id,'#'+x.id+' '+x.title,x.roles.join(' · ')+' · '+x.scope]),...Object.entries(rfcNotes).map(([n,a])=>['#roadmap/'+n,'RFC #'+n+' · '+a[1],a[2]])]
+ return [['graph.html','代码图谱 · 全项目总图','Graphify · 子系统聚类、全部代码、核心包、测试、基准与工具'],['#graph','代码图谱 · 局部关系','Graphify · 代码地图 · 函数调用、类、文件与关系路径'],...modelHits(),['#overview','项目总览','架构全图 · 请求入口、EngineCore、Worker 与设备后端'],['#roadmap','项目路线图','Roadmap · 2027 Q1 · RFC #578'],['#timeline','版本与发布历程','v0.30.0 · v0.34.0 · v0.36.0 · 里程碑'],['#news','社区动态','最新提交、Issue、PR、GitHub'],['#contribute','贡献指南','查找方向、入门任务和参与方式'],...workTracks.map(x=>['#contribute/'+x.id,'#'+x.id+' '+x.title,x.roles.join(' · ')+' · '+x.scope]),...Object.entries(rfcNotes).map(([n,a])=>['#roadmap/'+n,'RFC #'+n+' · '+a[1],a[2]])]
 }
 const portalOutside=(url,label,cl='')=>'<a target="_blank" rel="noopener noreferrer" class="'+cl+'" href="'+url+'">'+esc(label)+' ↗</a>'
 const upstream=(path,title,cl='')=>portalOutside(repo+'/'+path,title,cl)
@@ -1442,7 +1448,7 @@ function homeStatus(){
 function overviewPage(){
  $('#page').innerHTML='<div class="intro-top"><div><h1>vLLM-GR 项目总览</h1><p>vLLM-GR 是 vLLM 的生成式推荐推理插件。以 OneRec 为例，模型读入用户历史，逐段生成代表物品的语义 ID（SID），再按得分返回候选。</p></div><div class="portal-actions">'+pinLink('开始学习','book','#1','solid')+pinLink('找贡献方向','target','#contribute')+'</div></div>'+
  '<div class="overview-grid"><figure class="arc-panel"><div class="split arctitle"><h2>'+icon('layers')+'推理架构</h2><div class="row"><div class="apips"><button id="arch-prev" aria-label="上一步">'+icon('left')+'</button>'+rep(6,i=>'<button data-pip="'+i+'" title="'+graphParts[i][1]+'" aria-label="'+graphParts[i][1]+'"></button>')+'<button id="arch-next" aria-label="下一步">'+icon('right')+'</button></div><button id="arch-play" class="solid"></button></div></div><div class="arc-graphic">'+archSvg()+archSmall()+'</div><figcaption id="arch-explain" aria-live="polite"></figcaption></figure><div id="home-status" class="side-info">'+homeStatus()+'</div></div>'+
- '<div class="fig-source"><span>点击组件查看职责和实现。¹ gRPC 为实验性入口。'+upstream('blob/'+db.rev+'/docs/design/architecture_overview.md','上游架构文档')+'</span><span>解读截至 '+editorialDate+'　·　<span id="home-check"></span></span></div>'+
+ '<div class="fig-source"><span><a href="graph.html">'+icon('atlas')+'全项目代码图谱</a>　点击组件查看实现。¹ gRPC 为实验性入口。'+upstream('blob/'+db.rev+'/docs/design/architecture_overview.md','上游架构文档')+'</span><span>解读截至 '+editorialDate+'　·　<span id="home-check"></span></span></div>'+
  '<div class="scope-grid"><div><b>vLLM 提供通用能力</b><p>加载模型、执行前向计算、分配分页缓存。调度层按逻辑请求推进。</p></div><div><b>vLLM-GR 管理多条候选</b><p>一次提交，多轮选束。Worker 展开多条路径，管理父行、分数和目录约束。</p></div><div><b>业务负责落到真实物品</b><p>查语义 ID（SID）到商品或视频的映射，处理一对多匹配、去重和展示。</p></div></div>'+
  '<div class="split blockhead"><h2>四个问题读懂核心技术</h2><a href="#map">查看全部 16 章 '+icon('right')+'</a></div><div class="quickgrid">'+questions.map(([ic,q,d,f,l,c])=>'<section>'+icon(ic)+'<h3>'+q+'</h3><p>'+d+'</p><div class="aside-links"><a href="#'+c+'">原理</a><a href="#'+f+'">流程与源码</a><a href="#'+l+'">实验</a></div></section>').join('')+'</div>'+
  '<div class="split blockhead"><h2>从哪里开始？</h2></div><div class="pathlist">'+[
@@ -2284,7 +2290,7 @@ function atlasDetail(n){
  const sibling=!lesson&&near.length?'<a href="'+atlasUrl(near[0].key)+'">'+icon('tree')+'关联算法 · '+near[0].traces[0].s.label+'</a>':''
  return '<div class="at-name"><div><span>'+atlasTypes[n.kind]+'</span>'+n.area[1]+'<small>教学版 '+db.rev.slice(0,7)+'</small></div><h2>'+esc(n.name)+'</h2><a href="'+source+'" target="_blank" rel="noopener">'+esc(modName(n.path))+(n.kind==='m'?'':' · L'+n.line+(n.end?'–'+n.end:''))+' ↗</a></div>'+
  '<section class="at-learn"><h3>'+title+'</h3>'+chips+(note?'<p>'+esc(note)+'</p>':'<p>先查看 '+esc(mShort(n.file))+' 中的定义，再点击图中的邻居，逐条核对来源和用途。</p>')+guided+'</section>'+
- '<div class="at-related"><a href="'+symbol+'">'+icon('code')+'代码地图 · '+(n.kind==='f'?'函数调用':'模块依赖')+'</a>'+sibling+
+ '<div class="at-related"><a href="'+symbol+'">'+icon('code')+'代码地图 · '+(n.kind==='f'?'函数调用':'模块依赖')+'</a><a class="at-globe" href="graph.html#'+n.key+'">'+icon('atlas')+'在全项目总图中定位</a>'+sibling+
  '<a href="#'+chapter+'">'+icon('book')+'第 '+chapter+' 章　'+esc(lessons[chapter-1].name)+'</a>'+
  '<a href="#progress/'+(meta?.[3]||n.area[3])+'">'+icon('people')+'社区专题 · '+esc(modelTopics.find(t=>t.id===(meta?.[3]||n.area[3]))?.name||n.area[1])+'</a></div>'+
  (related.length?'<details class="at-cluster"><summary>同组的其他文件中还有哪些函数？</summary><p>Graphify 按连接聚类，同组仅表示结构相关。</p>'+related.slice(0,5).map(x=>'<a href="'+atlasUrl(x.key)+'">'+esc(x.name)+'<small>'+esc(mShort(x.file))+'</small></a>').join('')+'</details>':'')
@@ -2377,7 +2383,7 @@ function atlasPage(key,to){
  const labels=['全部关系','调用','定义与继承','模块导入','类型与引用']
  const presets=atlasStops.map(([name,k])=>'<a '+(n.key===k?'aria-current="page"':'')+' href="'+atlasUrl(k)+'">'+name+'</a>').join('')
  const path=!!target
- $('#page').innerHTML='<div class="at-top"><div><h1>代码图谱</h1><p>点击节点追踪关联，点击连线上的文字核对源码。</p></div>'+atlasLookup('at-query','搜索函数、类、文件或知识点')+'</div>'+
+ $('#page').innerHTML='<div class="at-top"><div><div class="at-switcher"><h1>代码图谱</h1><a href="graph.html">'+icon('atlas')+'全项目总图</a><b>局部关系</b></div><p>点击节点追踪关联，点击连线上的文字核对源码。</p></div>'+atlasLookup('at-query','搜索函数、类、文件或知识点')+'</div>'+
  '<div class="at-presets"><b>从这里读</b>'+presets+'</div>'+
  (key&&!by.has(key)?'<p class="at-warning">'+(fallback?'Graphify 没有单独提取这一定义，已打开它所在的文件。':'未找到这个节点，已打开动态选束。')+'</p>':'')+
  '<div class="at-layout"><div class="at-board">'+
